@@ -1,0 +1,5 @@
+# Family wishlist update
+Apply the SQL migration first in Supabase SQL Editor. This is a new migration, not a replacement for the initial migration. Run it once. Existing gifts are assigned to David, and existing gift IDs, claims, and settings are preserved. The original reorder RPC remains available for the old frontend.
+Then replace the contents of src/main.tsx and src/style.css in your existing repository with these versions, and add the new SQL migration under supabase/migrations for source control. Commit together to main. Your existing Deploy wishlist workflow builds and publishes automatically. Do not replace your workflow, package files, environment variables, authentication, or metadata Edge Function.
+Test all tabs, add a gift to Katie, edit its recipient, reorder within a recipient, claim and undo in separate browsers, and verify that the share URL contains ?recipient=katie. No live database tests were run by the developer.
+If necessary revert the frontend commit; leave the database addition intact since the old frontend remains compatible. Do not rerun the initial migration.
